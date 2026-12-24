@@ -154,6 +154,7 @@
 
    <engine file="TUAV-engine">
     <feed> 0 </feed>
+    <feed> 1 </feed>
 
     <thruster file="TUAV-prop">
      <sense> 1 </sense>

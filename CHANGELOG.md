@@ -7,8 +7,14 @@ All notable changes to this project are documented here. Versions follow [semver
 - `JSBSimAircraft`: `flaps`, `gear_down` and `mixture` commands (written at every step, kept by `restart()`, used by
   the trim), per-engine throttles (`set_engine_throttle()`, `get_engine_count()`), and `get_alpha()`,
   `get_beta()`, `get_calibrated_airspeed()`, `get_mass()`, `get_fuel()`.
+- `JSBSimAutopilot.max_alpha` (10°): the autopilot does not raise the nose beyond this angle of attack. After an engine
+  failure or with too little power it held the height until the wing stalled, and the flight ended in an invalid
+  JSBSim state; now the aircraft glides.
 
 ### Fixed
+- `TUAV` flew on one of its two fuel tanks only: the engine stopped after about 32 minutes with half the fuel left.
+- `JSBSimAutopilot`: below `min_airspeed` it asks for 1 m/s of descent per knot missing (was 0.3, too weak to regain
+  speed without an engine).
 - `JSBSimAutopilot`: a waypoint added after the route finished is flown (it becomes active and `follow_route` is
   turned on again); before, the new waypoint stayed inactive.
 - `JSBSimAutopilot.get_waypoint()`: a waypoint without a height is placed at the aircraft's current height (where it

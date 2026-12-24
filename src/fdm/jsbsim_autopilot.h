@@ -86,6 +86,7 @@ public:                                                                       \
 	AP_PROPERTY(double, min_pitch, -10.0) // degrees
 	AP_PROPERTY(double, max_pitch, 15.0) // degrees
 	AP_PROPERTY(double, min_airspeed, 45.0) // knots: below it the climb is reduced, then the nose goes down
+	AP_PROPERTY(double, max_alpha, 10.0) // degrees: the nose is not raised beyond this angle of attack
 	AP_PROPERTY(double, min_throttle, 0.0)
 	AP_PROPERTY(double, max_throttle, 1.0)
 	// Tuning (angles in degrees, rates in degrees per second)

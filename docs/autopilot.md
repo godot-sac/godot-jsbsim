@@ -38,8 +38,9 @@ line; on the terrain demo `--ground --takeoff --route` takes off and then flies 
 | `speed_hold` | Takes the throttle to hold `target_speed`. Without it the throttle stays with the pilot (keyboard, gamepad, your code). |
 
 A waypoint with a height or an airspeed sets `target_altitude` / `target_speed` when it becomes active; they apply
-when `altitude_hold` / `speed_hold` are on. Below `min_airspeed` the autopilot gives up height to regain speed
-(stall protection), so an underpowered climb is slower but safe.
+when `altitude_hold` / `speed_hold` are on. Below `min_airspeed` the autopilot gives up height to regain speed, 1 m/s of descent per knot missing, and it never
+raises the nose beyond the angle of attack `max_alpha` (10°). So an underpowered climb is slower but safe, and after
+an engine failure the aircraft glides instead of stalling (tested with both bundled aircraft).
 
 For HUDs: `get_active_waypoint()`, `get_distance_to_waypoint()`, `get_cross_track_error()` (m, + right of the leg),
 `get_desired_track()`, `get_commanded_bank()`, `get_commanded_pitch()`, `get_commanded_vertical_speed()`.

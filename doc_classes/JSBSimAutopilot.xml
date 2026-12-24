@@ -155,6 +155,9 @@
 		<member name="loop_route" type="bool" setter="set_loop_route" getter="get_loop_route" default="false">
 			If [code]true[/code], the route continues with the first waypoint after the last one. A loop needs at least two waypoints; a single waypoint is reached once.
 		</member>
+		<member name="max_alpha" type="float" setter="set_max_alpha" getter="get_max_alpha" default="10.0">
+			Angle of attack in degrees beyond which the autopilot does not raise the nose, whatever the height or vertical speed asked for. It keeps the wing from stalling when the thrust is too low for the climb or the engine has stopped: the aircraft then sinks or glides. Most wings stall at 12 to 18 degrees; raise it for a model that flies slowly at larger angles.
+		</member>
 		<member name="max_bank" type="float" setter="set_max_bank" getter="get_max_bank" default="25.0">
 			Limit of the commanded bank angle in degrees. Turn anticipation also assumes 80 % of it.
 		</member>
@@ -174,7 +177,7 @@
 			Upper limit of the throttle set by [member speed_hold].
 		</member>
 		<member name="min_airspeed" type="float" setter="set_min_airspeed" getter="get_min_airspeed" default="45.0">
-			Calibrated airspeed in knots below which the autopilot gives up height to regain speed. The climb command is reduced from 10 kt above this speed, and below it a descent proportional to the deficit is commanded. Set it a little above the aircraft's stall speed.
+			Calibrated airspeed in knots below which the autopilot gives up height to regain speed. The climb command is reduced from 10 kt above this speed, and below it a descent of 1 m/s per knot missing is commanded. Set it a little above the aircraft's stall speed; [member max_alpha] protects against the stall whatever its value.
 		</member>
 		<member name="min_pitch" type="float" setter="set_min_pitch" getter="get_min_pitch" default="-10.0">
 			Lower limit of the commanded pitch angle in degrees (a negative number).

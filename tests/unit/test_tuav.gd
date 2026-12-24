@@ -109,3 +109,40 @@ func test_rests_on_its_gear() -> void:
 	assert_false(a.is_crashed())
 	assert_lt(a.get_fdm().get_property("position/h-agl-ft"), 3.0, "on the ground")
 	assert_lt(_kias(a), 2.0, "standing still with the brakes on")
+
+
+func test_engine_feeds_from_both_tanks() -> void:
+	var a := _aircraft(600.0, 75.0)
+	a.get_autopilot().engage()
+	var fdm := a.get_fdm()
+	for i in 2:
+		assert_gt(fdm.get_property("propulsion/tank[%d]/contents-lbs" % i), 1.0)
+	fdm.set_property("propulsion/tank[0]/contents-lbs", 0.0)
+	_fly(a, 30.0)
+	assert_eq(fdm.get_property("propulsion/engine/set-running"), 1.0, "the engine runs on the other tank")
+	assert_almost_eq(a.get_calibrated_airspeed(), 75.0, 2.0)
+
+
+## Without an engine the autopilot has to give up the height, not the speed: a stall ended in an invalid JSBSim state.
+func test_engine_failure_ends_in_a_glide() -> void:
+	for model: String in ["TUAV", "J3Cub"]:
+		var a := _aircraft(1500.0, 70.0)
+		if model != "TUAV":
+			a.aircraft = model
+			assert_true(a.start())
+		a.get_autopilot().engage()
+		_fly(a, 5.0)
+		var fdm := a.get_fdm()
+		for i in 2:
+			if fdm.has_property("propulsion/tank[%d]/contents-lbs" % i):
+				fdm.set_property("propulsion/tank[%d]/contents-lbs" % i, 0.0)
+		var seen := {"alpha": 0.0, "slowest": INF}
+		_fly(a, 120.0, func() -> void:
+				seen.alpha = maxf(seen.alpha, a.get_alpha())
+				seen.slowest = minf(seen.slowest, a.get_calibrated_airspeed()))
+		assert_eq(fdm.get_property("propulsion/engine/set-running"), 0.0, model)
+		assert_false(a.is_failed() or a.is_crashed(), model + " still flies")
+		assert_lt(seen.alpha, 12.0, model + " largest angle of attack")
+		assert_gt(seen.slowest, 40.0, model + " slowest")
+		var height := a.get_geodetic_position()[2]
+		assert_between(height, 700.0, 1450.0, model + " has glided down")

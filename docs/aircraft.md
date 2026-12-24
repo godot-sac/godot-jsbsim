@@ -28,13 +28,14 @@ export filter (*Export → Resources → Filters to export non-resource files*).
 | Name | | Speeds | Notes |
 |---|---|---|---|
 | `J3Cub` | Piper J-3 Cub, unmodified from JSBSim 1.3.3 | trims about 40–85 kt | tail wheel; the autopilot gains are tuned with it |
-| `TUAV` | generic small tactical UAV (piston pusher, fixed tricycle gear, 136 kg, 4.9 m span), our own | trims 55–90 kt, about 300 m/min climb at full power | a stand-in for a UAV in games and demos, not data of a real aircraft |
+| `TUAV` | generic small tactical UAV (piston pusher, fixed tricycle gear, 136 kg, 4.9 m span), our own | trims 55–90 kt, about 300 m/min climb at full power | a stand-in for a UAV in games and demos, not data of a real aircraft; fuel for about an hour |
 
 `TUAV` is generated with JSBSim's AeromatiC++ 3.3.21 from the inputs in `aircraft/TUAV/aeromatic.param` (this
 repository; class-typical round numbers) and copied into the add-on by `tools/bundle_aircraft.py`. To change it, edit
 the inputs, regenerate (build `thirdparty/jsbsim/utils/aeromatic++` with CMake, then run `aeromatic -i
 aeromatic.param` in an empty folder, see the header of `tools/bundle_aircraft.py`), copy the result over
-`aircraft/TUAV/` and run `tools/bundle_aircraft.py` and the tests (`tests/unit/test_tuav.gd`). It is LGPL-2.1 like
+`aircraft/TUAV/`, let the engine feed from both tanks (AeromatiC++ writes two tanks but only `<feed> 0 </feed>`; add
+`<feed> 1 </feed>`) and run `tools/bundle_aircraft.py` and the tests (`tests/unit/test_tuav.gd`). It is LGPL-2.1 like
 the rest of JSBSim's data: most of the files are AeromatiC++'s templates.
 
 ## Where models come from

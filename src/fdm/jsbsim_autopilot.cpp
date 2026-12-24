@@ -79,6 +79,7 @@ void JSBSimAutopilot::update(double dt) {
 	const double p = propagate->GetPQR(1) * RAD_TO_DEG;
 	const double q = propagate->GetPQR(2) * RAD_TO_DEG;
 	const double ias = auxiliary->GetVcalibratedKTS();
+	const double alpha = auxiliary->Getalpha() * RAD_TO_DEG;
 	const double beta = auxiliary->Getbeta() * RAD_TO_DEG;
 	const double north = propagate->GetVel(1) * M_PER_FT;
 	const double east = propagate->GetVel(2) * M_PER_FT;
@@ -123,14 +124,18 @@ void JSBSimAutopilot::update(double dt) {
 	climb = Math::clamp(climb, -max_descent_rate, max_climb_rate);
 	// Speed protection: less climb close to min_airspeed, a descent below it.
 	if (ias < min_airspeed) {
-		climb = std::min(climb, (ias - min_airspeed) * 0.3);
+		climb = std::min(climb, ias - min_airspeed); // 1 m/s down per knot
 	} else {
 		climb = std::min(climb, max_climb_rate * Math::clamp((ias - min_airspeed) / 10.0, 0.0, 1.0));
 	}
 	commanded_vertical_speed = climb;
 	const double climb_error = climb - vertical_speed;
 	pitch_integral = Math::clamp(pitch_integral + vertical_speed_ki * climb_error * dt, min_pitch, max_pitch);
-	const double pitch = Math::clamp(pitch_integral + vertical_speed_kp * climb_error, min_pitch, max_pitch);
+	// Stall protection: with too little thrust, holding the height would raise the nose until the wing stalls. The pitch
+	// at which the angle of attack is max_alpha follows from the present one; the integral waits there too.
+	const double highest_pitch = std::max(min_pitch, std::min(max_pitch, theta - alpha + max_alpha));
+	pitch_integral = std::min(pitch_integral, highest_pitch);
+	const double pitch = Math::clamp(pitch_integral + vertical_speed_kp * climb_error, min_pitch, highest_pitch);
 	commanded_pitch = pitch;
 	const double pitch_error = pitch - theta;
 	elevator_integral = Math::clamp(elevator_integral + pitch_ki * pitch_error * dt, -0.6, 0.6);
@@ -337,6 +342,7 @@ void JSBSimAutopilot::_bind_methods() {
 	BIND_AP_PROPERTY(FLOAT, min_pitch, PROPERTY_HINT_RANGE, "-45,0,0.1,suffix:°");
 	BIND_AP_PROPERTY(FLOAT, max_pitch, PROPERTY_HINT_RANGE, "0,45,0.1,suffix:°");
 	BIND_AP_PROPERTY(FLOAT, min_airspeed, PROPERTY_HINT_RANGE, "0,300,0.1,or_greater,suffix:kt");
+	BIND_AP_PROPERTY(FLOAT, max_alpha, PROPERTY_HINT_RANGE, "2,45,0.1,suffix:°");
 	BIND_AP_PROPERTY(FLOAT, min_throttle, PROPERTY_HINT_RANGE, "0,1,0.01");
 	BIND_AP_PROPERTY(FLOAT, max_throttle, PROPERTY_HINT_RANGE, "0,1,0.01");
 	ADD_GROUP("Tuning", "");
