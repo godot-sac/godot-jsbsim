@@ -55,6 +55,10 @@ func set_attribution(lines: PackedStringArray) -> void:
 	_attribution.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_attribution.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE, Control.PRESET_MODE_MINSIZE, 12)
 	_attribution.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	var box := StyleBoxFlat.new()  # the terrain under it is too busy for small text
+	box.bg_color = Color(0, 0, 0, 0.4)
+	box.set_content_margin_all(4)
+	_attribution.add_theme_stylebox_override("normal", box)
 	_place_attribution()
 
 

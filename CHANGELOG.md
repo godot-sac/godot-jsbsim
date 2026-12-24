@@ -3,6 +3,8 @@
 All notable changes to this project are documented here. Versions follow [semver](https://semver.org/).
 
 ## [Unreleased]
+
+## [0.3.0] - 2026-12-24
 ### Added
 - `JSBSimAircraft`: `flaps`, `gear_down` and `mixture` commands (written at every step, kept by `restart()`, used by
   the trim), per-engine throttles (`set_engine_throttle()`, `get_engine_count()`), and `get_alpha()`,

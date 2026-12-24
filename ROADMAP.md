@@ -3,7 +3,7 @@
 Where godot-jsbsim stands and what may come next. Nothing here is a promise; issues and pull requests that move an
 item forward are welcome (see [CONTRIBUTING.md](CONTRIBUTING.md)).
 
-## Status: 0.2.0
+## Status: 0.3.0
 Done and tested on Godot 4.7.2, Windows and Linux (see [docs/compatibility.md](docs/compatibility.md)):
 - JSBSim 1.3.3 as a separate shared library (LGPL-2.1), loaded dynamically; JSBSim errors never crash Godot.
 - `JSBSimFDM` (model loading, initial conditions with ellipsoid heights, trim, stepping, properties) and the
