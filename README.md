@@ -186,7 +186,7 @@ tools/.venv/Scripts/python tools/dis_capture.py      # decodes the PDUs on the n
 - [docs/compatibility.md](docs/compatibility.md) — tested Godot versions and platforms
 - [docs/release.md](docs/release.md) — making a release, Asset Library
 - [docs/licensing.md](docs/licensing.md) — LGPL compliance, replacing the JSBSim library, aircraft data
-- [docs/cpp-notes.md](docs/cpp-notes.md) — C++ / GDExtension notes (Turkish)
+- [docs/cpp-notes.md](docs/cpp-notes.md) — C++ / GDExtension notes
 - [ROADMAP.md](ROADMAP.md) — status and possible next steps
 
 ## Development
